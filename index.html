@@ -39,10 +39,32 @@ td.c{width:52px}td.e{width:50px}td.v{width:96px}
 tr.sec td{background:var(--head);color:var(--acc);text-align:center;font-weight:700}
 textarea{width:100%;border:1px solid var(--line);resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.two p{margin:6px 0 3px}.page.wide{max-width:1040px}td[contenteditable],.ta{background:var(--fill)}td[contenteditable]:focus,.ta:focus{outline:2px solid var(--acc);outline-offset:-2px}.ta{border:1px solid var(--line);padding:4px 6px;font:13px/1.35 system-ui,sans-serif;min-height:2em}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tb button{margin:0}#msg{margin-top:6px;font-size:13px}
+input:disabled,select:disabled{background:transparent;color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
+td[contenteditable="false"],.ta[contenteditable="false"]{background:transparent}
 .foot{font:12px system-ui,sans-serif;color:var(--mute);margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
 .brk{break-before:page}
 @media (max-width:900px){.two{grid-template-columns:1fr}}
-@media (max-width:600px){.page{padding:20px 16px}p{text-align:left}}
+html{-webkit-text-size-adjust:100%}
+@media screen and (max-width:600px){
+body{font-size:14px;overflow-wrap:anywhere}
+.bar{padding:10px 12px 0}
+.page{margin:8px 0;padding:16px 12px;box-shadow:none}
+p{text-align:left}
+.row{gap:6px 10px}
+.row label{white-space:normal}
+.row input:not(.xs):not(.s),.g{flex:1 1 100%;width:100%}
+.s{width:110px}
+input,select{max-width:100%}
+h1{font-size:16px}
+.sigs{gap:24px;margin-top:24px}
+.two>*{min-width:0}
+table{table-layout:fixed;font-size:12px}
+th:nth-child(2),td.c{width:34px}
+th:nth-child(3),td.e{width:38px}
+th:nth-child(4),td.v{width:64px}
+th,td{padding:3px 2px;overflow-wrap:anywhere}
+}
 @media print{
 :root{--bg:#fff;--paper:#fff;--ink:#000;--mute:#555;--fill:transparent;--line:#444;--head:#e8eef0;--acc:#1f4e5f}
 body{background:#fff;font-size:10px;line-height:1.3}.bar,.tools{display:none!important}.row{margin:5px 0}p{margin:0 0 5px}h1{margin:0 0 8px;font-size:15px}h2{margin:8px 0 5px}.sigs{margin-top:16px}.two{gap:8px;grid-template-columns:1fr 1fr!important}table{font-size:8px;line-height:1.2}th,td{padding:1px 2px}td.c{width:24px}td.e{width:20px}td.v{width:48px}td[contenteditable],.ta{background:transparent}.ta{font-size:8px;padding:2px 4px}
@@ -55,14 +77,14 @@ h2,th,tr.sec td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </style>
 </head>
 <body>
-<div class="bar">Llena solo los campos sombreados y sube las firmas. Al terminar pulsa el botón. Los textos del contrato no se pueden editar. <button id="pdf" type="button" onclick="window.print()">Descargar PDF</button></div>
+<div class="bar"><div class="tb"><label>Tu rol: <select id="role"><option value="">Elige tu rol…</option><option value="a">Soy el arrendador</option><option value="t">Soy el arrendatario</option><option value="all">Todos los campos</option></select></label><button type="button" id="sv">Guardar datos</button><button type="button" id="ld" class="o">Cargar datos</button><input type="file" id="lf" accept=".json,application/json" hidden><button type="button" id="pdf" onclick="window.print()">Descargar PDF</button></div><div id="msg">Elige tu rol: solo podrás escribir en los campos sombreados que te corresponden.</div></div>
 
 <div class="page">
 <h1>CONTRATO DE ARRENDAMIENTO TEMPORAL DE INMUEBLE</h1>
 <div class="row"><label>Arrendador:</label><input class="g" id="a1"><label>C.C.</label><input class="s"></div>
-<div class="row"><label>Arrendatario:</label><input class="g"><label>C.C.</label><input class="s"></div>
-<div class="row"><label>Pasaporte No.:</label><input class="g"><label>Nacionalidad:</label><input class="g"></div>
-<div class="row"><label>Correo electrónico:</label><input class="g" type="email"><label>Teléfono:</label><input class="s" type="tel"></div>
+<div class="row"><label>Arrendatario:</label><input data-r="t" class="g"><label>C.C.</label><input data-r="t" class="s"></div>
+<div class="row"><label>Pasaporte No.:</label><input data-r="t" class="g"><label>Nacionalidad:</label><input data-r="t" class="g"></div>
+<div class="row"><label>Correo electrónico:</label><input data-r="t" class="g" type="email"><label>Teléfono:</label><input data-r="t" class="s" type="tel"></div>
 <h2>DÍAS Y PRECIO DEL ARRENDAMIENTO</h2>
 <div class="row"><label>Fecha inicial:</label><input type="date"><label>Hora:</label><input type="time"><label>Fecha final:</label><input type="date"><label>Hora:</label><input type="time"></div>
 <div class="row"><label>Precio diario: ($</label><input class="s" inputmode="numeric"><label>) m/cte., pagaderos por anticipado.</label></div>
@@ -80,7 +102,7 @@ h2,th,tr.sec td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <p style="margin-top:14px">En constancia y señal de aceptación suscriben el presente contrato de arrendamiento quienes en él han intervenido, en dos ejemplares del mismo tenor literal, a los <input class="xs" inputmode="numeric"> días del mes de <input class="s"> del año <input class="xs" inputmode="numeric">.</p>
 <div class="sigs">
 <div class="sg"><div class="box"><img data-sig="a" alt="" hidden></div><div>Arrendador</div><div class="row"><label>C.C.</label><input class="g"></div><div class="tools"><label class="btn">Subir firma<input type="file" accept="image/*" data-up="a" hidden></label> <button class="o" data-rm="a">Quitar</button></div></div>
-<div class="sg"><div class="box"><img data-sig="t" alt="" hidden></div><div>Arrendatario</div><div class="row"><label>C.C. / Pasaporte</label><input class="g"></div><div class="tools"><label class="btn">Subir firma<input type="file" accept="image/*" data-up="t" hidden></label> <button class="o" data-rm="t">Quitar</button></div></div>
+<div class="sg"><div class="box"><img data-sig="t" alt="" hidden></div><div>Arrendatario</div><div class="row"><label>C.C. / Pasaporte</label><input data-r="t" class="g"></div><div class="tools"><label class="btn">Subir firma<input data-r="t" type="file" accept="image/*" data-up="t" hidden></label> <button class="o" data-rm="t">Quitar</button></div></div>
 </div>
 <div class="foot">Contrato Arrendamiento Temporal — Apto. 1815 Edificio Torre Acqua</div>
 </div>
@@ -95,7 +117,7 @@ h2,th,tr.sec td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <textarea rows="4"></textarea>
 <div class="sigs">
 <div class="sg"><div class="box"><img data-sig="a" alt="" hidden></div><b>Entrega (Arrendador)</b><div class="row"><label>C.C.</label><input class="g"></div></div>
-<div class="sg"><div class="box"><img data-sig="t" alt="" hidden></div><b>Recibe (Arrendatario)</b><div class="row"><label>C.C. / Pasaporte</label><input class="g"></div></div>
+<div class="sg"><div class="box"><img data-sig="t" alt="" hidden></div><b>Recibe (Arrendatario)</b><div class="row"><label>C.C. / Pasaporte</label><input data-r="t" class="g"></div></div>
 </div>
 <div class="foot">Anexo 1 — Inventario Apartamento 1815 Torre Acqua. Las firmas se cargan en la primera página y se repiten aquí.</div>
 </div>
@@ -178,6 +200,49 @@ document.querySelectorAll("[data-up]").forEach(function(inp){
 document.querySelectorAll("[data-rm]").forEach(function(b){
  b.addEventListener("click",function(){var w=b.dataset.rm;setSig(w,null);if(w==="a"){try{localStorage.removeItem("sigA")}catch(e){}}});
 });
+function ctrls(){return [].slice.call(document.querySelectorAll('.page input:not([type=file]),.page select,.page textarea,.page [contenteditable]'));}
+function isCE(e){return e.hasAttribute("contenteditable");}
+function sigSrc(w){var i=document.querySelector('img[data-sig="'+w+'"]');return i&&!i.hidden?i.getAttribute("src"):"";}
+function say(t){document.getElementById("msg").textContent=t;}
+function allowed(r,t){return r==="all"||(r==="a"&&!t)||(r==="t"&&t);}
+var roleEl=document.getElementById("role");
+function applyRole(){
+ var r=roleEl.value;
+ ctrls().forEach(function(e){var ok=allowed(r,e.dataset.r==="t");if(isCE(e))e.contentEditable=ok?"true":"false";else e.disabled=!ok;});
+ document.querySelectorAll("[data-up]").forEach(function(i){i.closest(".tools").style.display=allowed(r,i.dataset.up==="t")?"":"none";});
+ try{localStorage.setItem("role",r)}catch(e){}
+ say(r==="a"?"Rol arrendador: llena los campos sombreados y sube tu firma.":r==="t"?"Rol arrendatario: llena tus datos y sube tu firma.":r==="all"?"Puedes editar todos los campos.":"Elige tu rol: solo podrás escribir en los campos sombreados que te corresponden.");
+}
+roleEl.onchange=applyRole;
+try{roleEl.value=localStorage.getItem("role")||""}catch(e){}
+applyRole();
+document.getElementById("sv").onclick=function(){
+ var d={v:1,f:ctrls().map(function(e){return isCE(e)?e.textContent:e.value}),sig:{a:sigSrc("a"),t:sigSrc("t")}};
+ var name="contrato-datos.json",f=new File([JSON.stringify(d)],name,{type:"application/json"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return;}
+ var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();
+ say("Archivo guardado. Envíaselo a la otra persona.");
+};
+document.getElementById("ld").onclick=function(){document.getElementById("lf").click();};
+document.getElementById("lf").onchange=function(){
+ var inp=this,f=inp.files[0];if(!f)return;
+ var rd=new FileReader();
+ rd.onload=function(){
+  try{
+   var d=JSON.parse(rd.result),c=ctrls(),r=roleEl.value;
+   if(!d||!d.f||d.f.length!==c.length)throw 0;
+   c.forEach(function(e,i){
+    var mine=allowed(r,e.dataset.r==="t")&&r!=="all",ce=isCE(e),cur=ce?e.textContent:e.value;
+    if(mine&&cur)return;
+    if(ce)e.textContent=d.f[i];else e.value=d.f[i];
+   });
+   ["a","t"].forEach(function(w){if(d.sig&&d.sig[w]&&!(r===w&&sigSrc(w)))setSig(w,d.sig[w]);});
+   say("Datos cargados.");
+  }catch(x){say("No se pudo leer el archivo. Usa uno guardado desde esta misma página.");}
+  inp.value="";
+ };
+ rd.readAsText(f);
+};
 </script>
 </body>
 </html>
